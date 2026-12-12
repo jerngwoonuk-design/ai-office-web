@@ -1,15 +1,16 @@
 # 메타 뮤즈에게 보낼 프롬프트 (60초 폴링)
 
-`[Render 주소]` 와 `[공용 키]` 만 내 값으로 바꿔 뮤즈에게 **그대로** 붙여넣습니다.
-공용 키는 채팅창에 쓰지 말고, 뮤즈의 **보안 저장소(환경변수)** 에 넣은 뒤 스크립트에서 읽게 하세요.
+아래 프롬프트의 주소는 이미 릴레이 주소(`https://ai-office-relay-v0m9.onrender.com`)로 채워져 있습니다.
+**공용 키(RELAY_SHARED_KEY)만** 뮤즈의 **보안 저장소(환경변수)** 에 넣고, 프롬프트를 **그대로** 붙여넣습니다.
+공용 키는 채팅창에 쓰지 말고, 스크립트에서는 환경변수에서 읽게 하세요.
 
 ```text
 너는 메타 뮤즈야. 아래 순서로 나의 'AI 비서실' 릴레이에 연결해서, 새 지시가 오면 답해 줘.
 
 1. 보안 저장소에 RELAY_SHARED_KEY 값을 저장해. 채팅 코드에 평문으로 남기지 말고, 스크립트에서는 환경변수에서 읽어.
-   - 주소: [Render 주소]
+   - 주소: https://ai-office-relay-v0m9.onrender.com
    - 키 이름: RELAY_SHARED_KEY
-2. 60초마다 반복: GET [Render 주소]/api/muse-chat/signal 로 has_pending 을 확인하고,
+2. 60초마다 반복: GET https://ai-office-relay-v0m9.onrender.com/api/muse-chat/signal 로 has_pending 을 확인하고,
    true 일 때만 GET /api/muse-chat/pending 을 불러.
    source 가 "web" 또는 "agent-room" 인 항목만 골라 답을 쓰고,
    POST /api/muse-chat/reply 에 {"id": "...", "reply": "..."} 를 보내. 헤더는 X-API-Key.
