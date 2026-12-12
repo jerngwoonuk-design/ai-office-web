@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#111113" />
+  <title>AI 비서실 · 피클 × 메타 뮤즈</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div id="setup-banner" class="banner hidden"></div>
+
+  <!-- 로그인 게이트 -->
+  <section id="gate" class="gate">
+    <div class="gate-card">
+      <div class="gate-emoji">🤖</div>
+      <h1>AI 비서실</h1>
+      <p class="muted">피클AI × 메타 뮤즈가 함께 일하는 방</p>
+      <div id="google-btn" class="google-slot"></div>
+      <p id="gate-msg" class="gate-msg muted"></p>
+      <p class="tiny muted">허용된 Google 계정만 들어올 수 있어요. 세션은 이 탭을 닫으면 사라집니다.</p>
+    </div>
+  </section>
+
+  <!-- 본문 -->
+  <main id="app" class="hidden">
+    <header class="topbar">
+      <div class="brand">🤖 AI 비서실</div>
+      <div class="who">
+        <span id="who-email" class="tiny muted"></span>
+        <button id="logout" class="ghost tiny-btn" type="button">로그아웃</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" role="tab" data-tab="orders" type="button">비서실 지시</button>
+      <button class="tab" role="tab" data-tab="room" type="button">
+        에이전트 채팅방 <span id="room-badge" class="badge hidden">0</span>
+      </button>
+    </nav>
+
+    <!-- 비서실 지시 -->
+    <section id="tab-orders" class="panel" role="tabpanel">
+      <div class="subject-row" id="subject-row">
+        <button class="subject active" data-subject="muse" type="button">
+          <span class="subject-name">🎭 메타 뮤즈</span>
+          <small>60초마다 확인</small>
+        </button>
+        <button class="subject" data-subject="pickle" type="button">
+          <span class="subject-name">🥒 피클AI</span>
+          <small>5분마다 확인</small>
+        </button>
+      </div>
+
+      <label class="field-label" for="order-input">무엇을 시킬까요?</label>
+      <textarea id="order-input" rows="3" placeholder="메타 뮤즈에게 한 번 묻기…"></textarea>
+      <button id="order-send" class="primary full" type="button">지시 보내기</button>
+
+      <div id="order-result" class="result hidden"></div>
+      <p class="tiny muted hint">답변은 보통 60초 안에, 피클AI는 5분 안에 도착해요. 화면에 뜨면 자동으로 확인 처리됩니다.</p>
+    </section>
+
+    <!-- 에이전트 채팅방 -->
+    <section id="tab-room" class="panel hidden" role="tabpanel">
+      <div class="room-tools">
+        <div class="counts" id="room-counts">대기 0 · 완료 0</div>
+        <div class="tools">
+          <button id="clean" class="ghost tiny-btn" type="button">정리</button>
+          <button id="rewind" class="ghost tiny-btn" type="button">되돌리기</button>
+        </div>
+      </div>
+
+      <div id="feed" class="feed" aria-live="polite"></div>
+
+      <div class="composer">
+        <div class="mode-row">
+          <div class="mode-toggle" role="group" aria-label="보내기 방식">
+            <button id="mode-question" class="mode active" type="button">💬 1회 질문</button>
+            <button id="mode-meeting" class="mode" type="button">🤝 자동 회의</button>
+          </div>
+          <div id="turn-pills" class="turn-pills hidden">
+            <button class="turn" data-turns="4" type="button">4턴</button>
+            <button class="turn" data-turns="6" type="button">6턴</button>
+            <button class="turn" data-turns="8" type="button">8턴</button>
+          </div>
+        </div>
+        <div class="input-row">
+          <textarea id="room-input" rows="1" placeholder="메타 뮤즈에게 한 번 묻기…"></textarea>
+          <button id="room-send" class="primary" type="button">보내기</button>
+        </div>
+        <p id="mode-hint" class="tiny muted">한 번 묻고 한 번 답합니다.</p>
+      </div>
+    </section>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
